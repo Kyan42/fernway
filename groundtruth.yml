@@ -1,0 +1,18 @@
+app:
+  install: pnpm install
+  start: pnpm dev
+  port: 3000
+  health: /api/health
+
+fixtures:
+  seed: pnpm seed
+  reset: pnpm seed --reset
+
+identities:
+  admin:
+    ref: secret://fernway-admin      # never a literal
+
+policy:
+  failed: block          # a violated claim blocks merge
+  unverified: warn       # an abstention does not
+  regressed: block
