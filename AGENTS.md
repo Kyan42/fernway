@@ -9,6 +9,7 @@
 ## User-visible behaviors
 - Catalog at `/`, cart at `/cart`, checkout at `/checkout`
 - Prices render as `$0.00` in `[data-testid=line-total]` and `[data-testid=order-total]`
+- Free shipping applies over $50
 
 ## Conventions
 - All money is integer cents until it hits `lib/format.ts`
