@@ -1,3 +1,5 @@
+import { shippingFor } from "./shipping";
+
 export interface CartItem {
   productId: string;
   name: string;
@@ -7,6 +9,7 @@ export interface CartItem {
 
 export interface Totals {
   subtotalCents: number;
+  shippingCents: number;
   totalCents: number;
 }
 
@@ -17,8 +20,10 @@ export function lineTotal(item: CartItem): number {
 /** The one place order math happens. Every surface renders from this. */
 export function computeTotals(items: CartItem[]): Totals {
   const subtotalCents = items.reduce((sum, item) => sum + lineTotal(item), 0);
+  const shippingCents = items.length === 0 ? 0 : shippingFor(subtotalCents);
   return {
     subtotalCents,
-    totalCents: subtotalCents,
+    shippingCents,
+    totalCents: subtotalCents + shippingCents,
   };
 }
