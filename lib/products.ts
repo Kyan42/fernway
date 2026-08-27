@@ -1,9 +1,12 @@
+export type CareLevel = "easy" | "medium" | "tricky";
+
 export interface Product {
   id: string;
   name: string;
   latin: string;
   priceCents: number;
   emoji: string;
+  careLevel: CareLevel;
 }
 
 export const products: Product[] = [
@@ -13,6 +16,7 @@ export const products: Product[] = [
     latin: "Monstera deliciosa",
     priceCents: 3800,
     emoji: "🪴",
+    careLevel: "easy",
   },
   {
     id: "snake-plant",
@@ -20,6 +24,7 @@ export const products: Product[] = [
     latin: "Dracaena trifasciata",
     priceCents: 2400,
     emoji: "🌱",
+    careLevel: "easy",
   },
   {
     id: "fiddle-leaf",
@@ -27,6 +32,7 @@ export const products: Product[] = [
     latin: "Ficus lyrata",
     priceCents: 5200,
     emoji: "🌳",
+    careLevel: "tricky",
   },
   {
     id: "pothos",
@@ -34,6 +40,7 @@ export const products: Product[] = [
     latin: "Epipremnum aureum",
     priceCents: 1800,
     emoji: "🍃",
+    careLevel: "easy",
   },
   {
     id: "boston-fern",
@@ -41,6 +48,7 @@ export const products: Product[] = [
     latin: "Nephrolepis exaltata",
     priceCents: 2200,
     emoji: "🌿",
+    careLevel: "medium",
   },
   {
     id: "zz-plant",
@@ -48,6 +56,7 @@ export const products: Product[] = [
     latin: "Zamioculcas zamiifolia",
     priceCents: 2900,
     emoji: "🪴",
+    careLevel: "easy",
   },
   {
     id: "calathea",
@@ -55,6 +64,7 @@ export const products: Product[] = [
     latin: "Calathea orbifolia",
     priceCents: 3400,
     emoji: "🌱",
+    careLevel: "tricky",
   },
   {
     id: "string-of-pearls",
@@ -62,6 +72,7 @@ export const products: Product[] = [
     latin: "Curio rowleyanus",
     priceCents: 1600,
     emoji: "🫛",
+    careLevel: "medium",
   },
 ];
 
