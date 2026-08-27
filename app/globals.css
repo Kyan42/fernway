@@ -113,6 +113,40 @@ button {
   background: var(--accent);
 }
 
+.product-art {
+  position: relative;
+}
+
+.heart-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--muted);
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.heart-btn.saved {
+  color: var(--danger);
+}
+
+.wishlist-badge {
+  display: inline-block;
+  min-width: 1.2rem;
+  margin-left: 0.35rem;
+  padding: 0.05rem 0.3rem;
+  border-radius: 999px;
+  background: var(--green);
+  color: #fff;
+  font-size: 0.75rem;
+  text-align: center;
+}
+
 .product-body {
   padding: 0.9rem 1rem 1.1rem;
   display: flex;
