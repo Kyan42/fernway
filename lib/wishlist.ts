@@ -10,38 +10,38 @@ export const WISHLIST_EVENT = "fernway:wishlist";
 const STORAGE_KEY = "fernway.wishlist";
 
 export interface WishlistState {
-  saved: string[];
+  items: string[];
 }
 
 export function getWishlistState(): WishlistState {
-  if (typeof window === "undefined") return { saved: [] };
+  if (typeof window === "undefined") return { items: [] };
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
-    const saved = raw ? JSON.parse(raw) : [];
-    return { saved: Array.isArray(saved) ? saved : [] };
+    const items = raw ? JSON.parse(raw) : [];
+    return { items: Array.isArray(items) ? items : [] };
   } catch {
-    return { saved: [] };
+    return { items: [] };
   }
 }
 
 function write(state: WishlistState) {
-  window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state.saved));
+  window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state.items));
   window.dispatchEvent(new CustomEvent(WISHLIST_EVENT, { detail: state }));
 }
 
 export function toggleWishlist(productId: string): WishlistState {
   const state = getWishlistState();
-  const saved = state.saved.includes(productId)
-    ? state.saved.filter((id) => id !== productId)
-    : [...state.saved, productId];
-  const next = { saved };
+  const items = state.items.includes(productId)
+    ? state.items.filter((id) => id !== productId)
+    : [...state.items, productId];
+  const next = { items };
   write(next);
   return next;
 }
 
 export function removeFromWishlist(productId: string): WishlistState {
   const state = getWishlistState();
-  const next = { saved: state.saved.filter((id) => id !== productId) };
+  const next = { items: state.items.filter((id) => id !== productId) };
   write(next);
   return next;
 }

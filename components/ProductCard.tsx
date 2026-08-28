@@ -15,7 +15,7 @@ export default function ProductCard({ product }: { product: Product }) {
 
   useEffect(() => {
     const sync = () =>
-      setSaved(getWishlistState().saved.includes(product.id));
+      setSaved(getWishlistState().items.includes(product.id));
     sync();
     window.addEventListener(WISHLIST_EVENT, sync);
     return () => window.removeEventListener(WISHLIST_EVENT, sync);

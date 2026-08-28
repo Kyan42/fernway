@@ -14,7 +14,7 @@ export default function WishlistPage() {
   const [ids, setIds] = useState<string[] | null>(null);
 
   useEffect(() => {
-    const sync = () => setIds(getWishlistState().saved);
+    const sync = () => setIds(getWishlistState().items);
     sync();
     window.addEventListener(WISHLIST_EVENT, sync);
     return () => window.removeEventListener(WISHLIST_EVENT, sync);
