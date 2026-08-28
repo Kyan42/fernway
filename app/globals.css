@@ -207,6 +207,80 @@ button {
   font-size: 0.85rem;
 }
 
+/* redesigned cart cards */
+.cart-card {
+  display: flex;
+  gap: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+.cart-card-thumb {
+  width: 72px;
+  height: 72px;
+  border-radius: 10px;
+  background: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  flex-shrink: 0;
+}
+
+.cart-card-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.cart-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.cart-card-name {
+  font-size: 1.05rem;
+}
+
+.cart-card-latin {
+  color: var(--muted);
+  font-style: italic;
+  font-size: 0.82rem;
+}
+
+.cart-card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.45rem;
+}
+
+.cart-card-price {
+  font-size: 0.95rem;
+}
+
+.cart-card-unit {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.cart-card-remove {
+  border: none;
+  background: none;
+  color: var(--muted);
+  font-size: 1.3rem;
+  line-height: 1;
+  padding: 0 0.2rem;
+}
+
+.cart-card-remove:hover {
+  color: var(--danger);
+}
+
 .qty-stepper {
   display: flex;
   align-items: center;
