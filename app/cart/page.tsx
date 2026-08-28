@@ -59,9 +59,9 @@ export default function CartPage() {
   return (
     <>
       <h1 className="page-title">Your cart</h1>
-      <p className="page-subtitle">
-        {cart.items.length} {cart.items.length === 1 ? "plant" : "plants"} waiting
-        on you.
+      <p className="page-subtitle" data-testid="cart-count">
+        {cart.items.length} {cart.items.length === 1 ? "plant" : "plants"} in the
+        cart.
       </p>
       <div className="cart-layout">
         <div className="cart-lines">
