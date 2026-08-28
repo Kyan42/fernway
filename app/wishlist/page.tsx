@@ -42,7 +42,8 @@ export default function WishlistPage() {
       <div className="empty-cart" data-testid="empty-wishlist">
         <h1 className="page-title">Nothing saved yet</h1>
         <p>
-          Tap the heart on a plant in the <Link href="/">catalog</Link>.
+          Tap the heart on any plant in the <Link href="/">catalog</Link> and it
+          will wait for you here.
         </p>
       </div>
     );
