@@ -1,7 +1,7 @@
 import fs from "fs";
 import path from "path";
-import type { CartItem } from "./totals";
-import type { PromoCode } from "./promo";
+import { computeTotals, type CartItem } from "./totals";
+import { discountFor, findPromo, type PromoCode } from "./promo";
 
 export interface Order {
   id: string;
@@ -38,6 +38,15 @@ export function readDb(): Db {
   } catch {
     return { ...EMPTY };
   }
+}
+
+/** Discount for the promo currently applied to the cart, in cents. */
+export function appliedDiscountCents(db: Db): number {
+  if (!db.appliedPromo) return 0;
+  const promo = findPromo(db.appliedPromo, db.promos, db.expiredCodes);
+  if (!promo) return 0;
+  const { subtotalCents } = computeTotals(db.cart);
+  return discountFor(promo, subtotalCents);
 }
 
 export function writeDb(db: Db): void {
