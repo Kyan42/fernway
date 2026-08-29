@@ -1,11 +1,25 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { Product } from "@/lib/products";
 import { formatCents } from "@/lib/format";
+import {
+  WISHLIST_EVENT,
+  getWishlistState,
+  toggleWishlist,
+} from "@/lib/wishlist";
 
 export default function ProductCard({ product }: { product: Product }) {
   const [adding, setAdding] = useState(false);
+  const [saved, setSaved] = useState(false);
+
+  useEffect(() => {
+    const sync = () =>
+      setSaved(getWishlistState().items.includes(product.id));
+    sync();
+    window.addEventListener(WISHLIST_EVENT, sync);
+    return () => window.removeEventListener(WISHLIST_EVENT, sync);
+  }, [product.id]);
 
   async function addToCart() {
     setAdding(true);
@@ -21,6 +35,15 @@ export default function ProductCard({ product }: { product: Product }) {
     <article className="product-card" data-testid="product-card">
       <div className="product-art" aria-hidden>
         {product.emoji}
+        <button
+          className={saved ? "heart-btn saved" : "heart-btn"}
+          aria-hidden={false}
+          aria-label={saved ? "Remove from wishlist" : "Save to wishlist"}
+          data-testid="wishlist-heart"
+          onClick={() => toggleWishlist(product.id)}
+        >
+          {saved ? "♥" : "♡"}
+        </button>
       </div>
       <div className="product-body">
         <h3 className="product-name">{product.name}</h3>
