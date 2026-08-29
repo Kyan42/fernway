@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import CartLine from "@/components/CartLine";
 import OrderSummary from "@/components/OrderSummary";
+import PromoInput from "@/components/PromoInput";
 import type { CartItem, Totals } from "@/lib/totals";
 
 interface CartState {
@@ -76,6 +77,7 @@ export default function CartPage() {
         </div>
         <div>
           <OrderSummary totals={cart.totals} />
+          <PromoInput onApplied={load} />
           <Link href="/checkout" className="checkout-btn">
             Check out
           </Link>
