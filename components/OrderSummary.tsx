@@ -4,8 +4,8 @@ import { FREE_SHIPPING_THRESHOLD_CENTS } from "@/lib/shipping";
 
 export default function OrderSummary({ totals }: { totals: Totals }) {
   return (
-    <div className="order-summary">
-      <h2>Order summary</h2>
+    <div className="order-summary" data-testid="order-summary">
+      <h2>Summary</h2>
       <div className="summary-row">
         <span>Subtotal</span>
         <span data-testid="subtotal">{formatCents(totals.subtotalCents)}</span>
