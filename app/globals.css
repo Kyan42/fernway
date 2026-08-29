@@ -282,6 +282,34 @@ button {
   margin-top: 0.6rem;
 }
 
+.promo-input {
+  margin-top: 0.9rem;
+}
+
+.promo-input label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.promo-input input {
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  background: var(--surface);
+  text-transform: uppercase;
+}
+
+.promo-applied {
+  color: var(--green-dark);
+  font-size: 0.85rem;
+  margin-top: 0.3rem;
+}
+
 .checkout-btn {
   display: block;
   width: 100%;

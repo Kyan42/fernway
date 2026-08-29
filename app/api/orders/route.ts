@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { readDb, writeDb } from "@/lib/db";
+import { appliedDiscountCents, readDb, writeDb } from "@/lib/db";
 import { computeTotals } from "@/lib/totals";
 
 export async function POST(request: Request) {
@@ -16,7 +16,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Cart is empty" }, { status: 400 });
   }
 
-  const totals = computeTotals(db.cart);
+  const totals = computeTotals(db.cart, appliedDiscountCents(db));
   const order = {
     id: `FW-${(db.orders.length + 1001).toString()}`,
     items: db.cart,
@@ -29,6 +29,7 @@ export async function POST(request: Request) {
 
   db.orders.push(order);
   db.cart = [];
+  db.appliedPromo = null;
   writeDb(db);
 
   return NextResponse.json({ order });
