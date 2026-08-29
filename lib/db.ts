@@ -1,6 +1,7 @@
 import fs from "fs";
 import path from "path";
 import type { CartItem } from "./totals";
+import type { PromoCode } from "./promo";
 
 export interface Order {
   id: string;
@@ -15,11 +16,20 @@ export interface Order {
 export interface Db {
   cart: CartItem[];
   orders: Order[];
+  appliedPromo: string | null;
+  promos: PromoCode[];
+  expiredCodes: string[];
 }
 
 const DB_PATH = path.join(process.cwd(), "data", "db.json");
 
-const EMPTY: Db = { cart: [], orders: [] };
+const EMPTY: Db = {
+  cart: [],
+  orders: [],
+  appliedPromo: null,
+  promos: [],
+  expiredCodes: [],
+};
 
 export function readDb(): Db {
   try {
