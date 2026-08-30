@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { readDb, writeDb } from "@/lib/db";
+import { appliedDiscountCents, readDb, writeDb } from "@/lib/db";
 import { getProduct } from "@/lib/products";
 import { computeTotals } from "@/lib/totals";
 
@@ -7,7 +7,7 @@ export async function GET() {
   const db = readDb();
   return NextResponse.json({
     items: db.cart,
-    totals: computeTotals(db.cart),
+    totals: computeTotals(db.cart, appliedDiscountCents(db)),
   });
 }
 
@@ -34,7 +34,7 @@ export async function POST(request: Request) {
 
   return NextResponse.json({
     items: db.cart,
-    totals: computeTotals(db.cart),
+    totals: computeTotals(db.cart, appliedDiscountCents(db)),
   });
 }
 
@@ -51,7 +51,7 @@ export async function PATCH(request: Request) {
 
   return NextResponse.json({
     items: db.cart,
-    totals: computeTotals(db.cart),
+    totals: computeTotals(db.cart, appliedDiscountCents(db)),
   });
 }
 
@@ -63,6 +63,6 @@ export async function DELETE(request: Request) {
 
   return NextResponse.json({
     items: db.cart,
-    totals: computeTotals(db.cart),
+    totals: computeTotals(db.cart, appliedDiscountCents(db)),
   });
 }
